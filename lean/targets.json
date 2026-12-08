@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-002230-C955-GilWeinerFishburnWilfEquivalence3214-4132-4213",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Take any integer $n\\ge 0$. A permutation of length $n$ is a list $\\pi$ of the integers $1,\\ldots,n$, each appearing exactly once. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ such that $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern $\\sigma$ if no subsequence has the length and relative order of $\\sigma$. Let $F_n(\\sigma)$ be the set of length-$n$ Fishburn permutations avoiding $\\sigma$. For $n=0$, the empty permutation belongs to each of the three classes.\n\nGil and Weiner conjecture that for every integer $n\\ge 0$,\n\n$$|F_n(3214)|=|F_n(4132)|=|F_n(4213)|.$$",
+          "title": "Gil and Weiner’s Fishburn Wilf-equivalence conjecture for 3214, 4132, and 4213 (Egge 10.3)",
+          "value": "The equality would place three classical patterns of length four in a single Fishburn Wilf-equivalence class, so that enumerating any one of the three avoidance classes would enumerate all three."
+        },
+        "zh": {
+          "statement": "令 $n\\ge 0$ 为整数。长度为 $n$ 的置换 $\\pi$ 把 $1,\\ldots,n$ 各排列一次。若不存在下标 $1\\le i<i+1<j\\le n$ 使得 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若一个置换没有与经典模式 $\\sigma$ 长度相同且相对次序一致的子序列，则称它避免 $\\sigma$。记 $F_n(\\sigma)$ 为长度为 $n$ 且避免 $\\sigma$ 的 Fishburn 置换集合。当 $n=0$ 时，空置换属于这三个类。\n\nGil 与 Weiner 猜想，对每个整数 $n\\ge 0$，都有\n\n$$|F_n(3214)|=|F_n(4132)|=|F_n(4213)|.$$",
+          "title": "Gil 与 Weiner 关于 3214、4132、4213 的 Fishburn Wilf 等价猜想（Egge 猜想 10.3）",
+          "value": "这一等式将把三个长度为四的经典模式归入同一个 Fishburn Wilf 等价类，因此只需求出其中一个避免类的计数，就能得到三个类的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan B. Gil",
+          "Michael D. Weiner"
+        ],
+        "locator": "Gil and Weiner, arXiv:1812.01682v1, §3, second unnumbered conjecture, p. 6. Egge, arXiv:2208.01484v1, §10, Conjecture 10.3, p. 36. Definitions in Egge §1, pp. 1 and 3.",
+        "path": "README.md",
+        "prior_credit": "Juan B. Gil and Michael D. Weiner proposed the three-class equivalence in the preprint posted on 4 December 2018, later published in Annals of Combinatorics 23 (2019), 785–800, DOI 10.1007/s00026-019-00463-6. Eric S. Egge restated it and reports checking all lengths through 15.",
+        "revision": "87ab96b0676bebe2bade3cfc3abc3c6dd1d3c73d",
+        "sha256": "7fa10fdc3ef5560a18928a311946a55b3c6392607aa74c671d6496999dc151b7"
+      },
+      "state": "preparing",
+      "target_digest": "73d490af98f3c7ed11aceb9e8a96e0a33480bea5a698927a2ee115579afcbf91"
+    }
+  }
 }
