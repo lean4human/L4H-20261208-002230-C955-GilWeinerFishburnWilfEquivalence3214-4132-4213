@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take any integer $n\\ge 0$.",
+      "id": "length",
+      "lean_fragment": "∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation of length $n$ is a list $\\pi$ of the integers $1,\\ldots,n$, each appearing exactly once.",
+      "id": "permutations",
+      "lean_fragment": "p.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ such that $\\pi_i=\\pi_j+1<\\pi_{i+1}$.",
+      "id": "fishburn",
+      "lean_fragment": "∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids a classical pattern $\\sigma$ if no subsequence has the length and relative order of $\\sigma$.",
+      "id": "avoidance",
+      "lean_fragment": "¬ EggeTenThree.Occurs pattern p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F_n(\\sigma)$ be the set of length-$n$ Fishburn permutations avoiding $\\sigma$.",
+      "id": "pattern-occurrence",
+      "lean_fragment": "∃ a b c d : ℕ, a < b ∧ b < c ∧ c < d ∧\n    (pattern.map (fun rank => [a, b, c, d].getD (rank - 1) 0)).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|F_n(3214)|=|F_n(4132)|=|F_n(4213)|.$$",
+      "id": "cardinalities",
+      "lean_fragment": "(EggeTenThree.avoiders n [3, 2, 1, 4]).ncard =\n      (EggeTenThree.avoiders n [4, 1, 3, 2]).ncard ∧\n    (EggeTenThree.avoiders n [4, 1, 3, 2]).ncard =\n      (EggeTenThree.avoiders n [4, 2, 1, 3]).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-87ab96b0676bebe2bade3cfc3abc3c6dd1d3c73d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the two cardinality equalities for every natural length and uses the empty permutation at length zero.",
+      "credit": "Juan B. Gil and Michael D. Weiner posed the conjecture in their 2018 preprint. Eric S. Egge restated it in 2022 as Conjecture 10.3 and reports verification through length 15.",
+      "motivation": "The conjecture concerns three classical pattern avoidance classes within Fishburn permutations. An enumeration of one class would enumerate all three if the conjecture holds.",
+      "statement": "Take any integer $n\\ge 0$. A permutation of length $n$ is a list $\\pi$ of the integers $1,\\ldots,n$, each appearing exactly once. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ such that $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern $\\sigma$ if no subsequence has the length and relative order of $\\sigma$. Let $F_n(\\sigma)$ be the set of length-$n$ Fishburn permutations avoiding $\\sigma$. For $n=0$, the empty permutation belongs to each of the three classes.\n\nGil and Weiner conjecture that for every integer $n\\ge 0$,\n\n$$|F_n(3214)|=|F_n(4132)|=|F_n(4213)|.$$",
+      "title": "Gil and Weiner’s Fishburn Wilf-equivalence conjecture for 3214, 4132, and 4213 (Egge 10.3)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对每个自然数长度陈述两段基数等式，并在长度零时包含空置换。",
+      "credit": "Juan B. Gil 与 Michael D. Weiner 于 2018 年预印本提出猜想。Eric S. Egge 于 2022 年将其重述为猜想 10.3，并报告已核验至长度 15。",
+      "motivation": "猜想比较 Fishburn 置换中的三个经典单模式避免类。若猜想成立，求出其中一类的计数即可得到其余两类的计数。",
+      "statement": "令 $n\\ge 0$ 为整数。长度为 $n$ 的置换 $\\pi$ 把 $1,\\ldots,n$ 各排列一次。若不存在下标 $1\\le i<i+1<j\\le n$ 使得 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若一个置换没有与经典模式 $\\sigma$ 长度相同且相对次序一致的子序列，则称它避免 $\\sigma$。记 $F_n(\\sigma)$ 为长度为 $n$ 且避免 $\\sigma$ 的 Fishburn 置换集合。当 $n=0$ 时，空置换属于这三个类。\n\nGil 与 Weiner 猜想，对每个整数 $n\\ge 0$，都有\n\n$$|F_n(3214)|=|F_n(4132)|=|F_n(4213)|.$$",
+      "title": "Gil 与 Weiner 关于 3214、4132、4213 的 Fishburn Wilf 等价猜想（Egge 猜想 10.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-002230-C955-GilWeinerFishburnWilfEquivalence3214-4132-4213",
+  "review_scope": {
+    "boundary_cases": "For n = 0 the empty list is the unique permutation and satisfies every avoidance condition. The bounds i + 1 < j and j < p.length keep all access in range, and all three four-rank patterns have valid lookups.",
+    "correspondence": {
+      "conclusion": "The conjunction equates the cardinalities of the 3214, 4132 and 4213 single-pattern avoidance classes.",
+      "correspondence": "The declarations avoiders, IsFishburn, Occurs and wishpool_target_prop jointly implement the source definitions and both links of the cardinality chain.",
+      "definitions": "List.Perm of List.range' 1 n represents the one-line permutations of 1 through n. IsFishburn uses zero-based adjacent positions i and i+1, a later position j, and the same consecutive-value and ascent constraints as the source. Occurs replaces ranks by four strictly increasing values and uses an order-preserving sublist.",
+      "hypotheses": "Each counted list must permute 1 through n, satisfy the Fishburn restriction and avoid its designated classical pattern.",
+      "reviewer": "site-review-PocVYGgt705TYP3ziSkTxOwRoIPKJqalsLAEzxWNgMM",
+      "scope": "All lengths and all Fishburn permutations, with one classical pattern avoided per class.",
+      "source_statement": "Gil and Weiner first state the Wilf-equivalence conjecture in arXiv:1812.01682v1, section 3 after Table 3, page 6. Egge gives the explicit nonnegative quantifier and three cardinalities in arXiv:2208.01484v1, Conjecture 10.3, page 36."
+    },
+    "dependencies": "The frozen target uses Mathlib's list, natural number and finite set constructions. The equality is the proposition under review.",
+    "domains": "The natural number n ranges over every nonnegative integer, including zero. Indices and values have their usual finite bounds through the permutation and index inequalities.",
+    "nonvacuity": "Each avoider set is finite because it is contained in the finite set of permutations of a fixed list. Counting with Set.ncard therefore gives the ordinary cardinality. The increasing permutation belongs to every class for every n.",
+    "preparer": "site-publication-87ab96b0676bebe2bade3cfc3abc3c6dd1d3c73d",
+    "reviewer": "site-review-PocVYGgt705TYP3ziSkTxOwRoIPKJqalsLAEzxWNgMM",
+    "source_sha256": "7fa10fdc3ef5560a18928a311946a55b3c6392607aa74c671d6496999dc151b7",
+    "target_digest": "73d490af98f3c7ed11aceb9e8a96e0a33480bea5a698927a2ee115579afcbf91"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan B. Gil",
+      "Michael D. Weiner"
+    ],
+    "locator": "Gil and Weiner, arXiv:1812.01682v1, §3, second unnumbered conjecture, p. 6. Egge, arXiv:2208.01484v1, §10, Conjecture 10.3, p. 36. Definitions in Egge §1, pp. 1 and 3.",
+    "path": "README.md",
+    "prior_credit": "Juan B. Gil and Michael D. Weiner proposed the three-class equivalence in the preprint posted on 4 December 2018, later published in Annals of Combinatorics 23 (2019), 785–800, DOI 10.1007/s00026-019-00463-6. Eric S. Egge restated it and reports checking all lengths through 15.",
+    "revision": "87ab96b0676bebe2bade3cfc3abc3c6dd1d3c73d",
+    "sha256": "7fa10fdc3ef5560a18928a311946a55b3c6392607aa74c671d6496999dc151b7"
+  },
+  "source_digest": "7fa10fdc3ef5560a18928a311946a55b3c6392607aa74c671d6496999dc151b7",
+  "sources": {
+    "README.md": {
+      "sha256": "7fa10fdc3ef5560a18928a311946a55b3c6392607aa74c671d6496999dc151b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The Fishburn condition on the one-line list of a permutation. -/\ndef EggeTenThree.IsFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)\n\n/-- An occurrence of the four given ranks is a sublist with the corresponding order. -/\ndef EggeTenThree.Occurs (pattern p : List ℕ) : Prop :=\n  ∃ a b c d : ℕ, a < b ∧ b < c ∧ c < d ∧\n    (pattern.map (fun rank => [a, b, c, d].getD (rank - 1) 0)).Sublist p\n\n/-- Fishburn permutations on the values 1 through n that avoid a single pattern. -/\ndef EggeTenThree.avoiders (n : ℕ) (pattern : List ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ EggeTenThree.IsFishburn p ∧\n    ¬ EggeTenThree.Occurs pattern p}\n\n/-- Gil and Weiner's conjecture as restated by Egge (arXiv:2208.01484v1, Conjecture 10.3). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (EggeTenThree.avoiders n [3, 2, 1, 4]).ncard =\n      (EggeTenThree.avoiders n [4, 1, 3, 2]).ncard ∧\n    (EggeTenThree.avoiders n [4, 1, 3, 2]).ncard =\n      (EggeTenThree.avoiders n [4, 2, 1, 3]).ncard\n",
+    "state": "preparing",
+    "target_digest": "73d490af98f3c7ed11aceb9e8a96e0a33480bea5a698927a2ee115579afcbf91"
+  },
+  "target_id": "proposition"
+}

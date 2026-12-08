@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 the empty list is the unique permutation and satisfies every avoidance condition. The bounds i + 1 < j and j < p.length keep all access in range, and all three four-rank patterns have valid lookups.",
+      "clause": "length",
+      "conclusion": "The conjunction equates the cardinalities of the 3214, 4132 and 4213 single-pattern avoidance classes.",
+      "definitions": "List.Perm of List.range' 1 n represents the one-line permutations of 1 through n. IsFishburn uses zero-based adjacent positions i and i+1, a later position j, and the same consecutive-value and ascent constraints as the source. Occurs replaces ranks by four strictly increasing values and uses an order-preserving sublist.",
+      "dependencies": "The frozen target uses Mathlib's list, natural number and finite set constructions. The equality is the proposition under review.",
+      "hypotheses": "Each counted list must permute 1 through n, satisfy the Fishburn restriction and avoid its designated classical pattern.",
+      "nonvacuity": "Each avoider set is finite because it is contained in the finite set of permutations of a fixed list. Counting with Set.ncard therefore gives the ordinary cardinality. The increasing permutation belongs to every class for every n.",
+      "quantifiers": "The frozen definition binds every n : ℕ, which is equivalent to every integer n ≥ 0.",
+      "scope_and_credit": "Gil and Weiner first state the Wilf-equivalence conjecture in arXiv:1812.01682v1, section 3 after Table 3, page 6. Egge gives the explicit nonnegative quantifier and three cardinalities in arXiv:2208.01484v1, Conjecture 10.3, page 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the empty list is the unique permutation and satisfies every avoidance condition. The bounds i + 1 < j and j < p.length keep all access in range, and all three four-rank patterns have valid lookups.",
+      "clause": "permutations",
+      "conclusion": "The conjunction equates the cardinalities of the 3214, 4132 and 4213 single-pattern avoidance classes.",
+      "definitions": "List.range' 1 n enumerates n consecutive naturals starting at 1, and List.Perm requires the same multiset, with each value occurring once.",
+      "dependencies": "The frozen target uses Mathlib's list, natural number and finite set constructions. The equality is the proposition under review.",
+      "hypotheses": "Each counted list must permute 1 through n, satisfy the Fishburn restriction and avoid its designated classical pattern.",
+      "nonvacuity": "Each avoider set is finite because it is contained in the finite set of permutations of a fixed list. Counting with Set.ncard therefore gives the ordinary cardinality. The increasing permutation belongs to every class for every n.",
+      "quantifiers": "The natural number n ranges over every nonnegative integer, including zero. Indices and values have their usual finite bounds through the permutation and index inequalities.",
+      "scope_and_credit": "Gil and Weiner first state the Wilf-equivalence conjecture in arXiv:1812.01682v1, section 3 after Table 3, page 6. Egge gives the explicit nonnegative quantifier and three cardinalities in arXiv:2208.01484v1, Conjecture 10.3, page 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the empty list is the unique permutation and satisfies every avoidance condition. The bounds i + 1 < j and j < p.length keep all access in range, and all three four-rank patterns have valid lookups.",
+      "clause": "fishburn",
+      "conclusion": "The conjunction equates the cardinalities of the 3214, 4132 and 4213 single-pattern avoidance classes.",
+      "definitions": "The bounds place the first two entries at adjacent positions before the third. The rejected equation and inequality are p_i = p_j+1 and p_i < p_{i+1}. They give exactly the prohibited bivincular pattern (231,{1},{1}).",
+      "dependencies": "The frozen target uses Mathlib's list, natural number and finite set constructions. The equality is the proposition under review.",
+      "hypotheses": "Each counted list must permute 1 through n, satisfy the Fishburn restriction and avoid its designated classical pattern.",
+      "nonvacuity": "Each avoider set is finite because it is contained in the finite set of permutations of a fixed list. Counting with Set.ncard therefore gives the ordinary cardinality. The increasing permutation belongs to every class for every n.",
+      "quantifiers": "The natural number n ranges over every nonnegative integer, including zero. Indices and values have their usual finite bounds through the permutation and index inequalities.",
+      "scope_and_credit": "Gil and Weiner first state the Wilf-equivalence conjecture in arXiv:1812.01682v1, section 3 after Table 3, page 6. Egge gives the explicit nonnegative quantifier and three cardinalities in arXiv:2208.01484v1, Conjecture 10.3, page 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the empty list is the unique permutation and satisfies every avoidance condition. The bounds i + 1 < j and j < p.length keep all access in range, and all three four-rank patterns have valid lookups.",
+      "clause": "avoidance",
+      "conclusion": "The conjunction equates the cardinalities of the 3214, 4132 and 4213 single-pattern avoidance classes.",
+      "definitions": "List.Perm of List.range' 1 n represents the one-line permutations of 1 through n. IsFishburn uses zero-based adjacent positions i and i+1, a later position j, and the same consecutive-value and ascent constraints as the source. Occurs replaces ranks by four strictly increasing values and uses an order-preserving sublist.",
+      "dependencies": "The frozen target uses Mathlib's list, natural number and finite set constructions. The equality is the proposition under review.",
+      "hypotheses": "Each class negates occurrence of its designated classical pattern. List.Sublist allows skipped positions, as required for classical patterns.",
+      "nonvacuity": "Each avoider set is finite because it is contained in the finite set of permutations of a fixed list. Counting with Set.ncard therefore gives the ordinary cardinality. The increasing permutation belongs to every class for every n.",
+      "quantifiers": "The natural number n ranges over every nonnegative integer, including zero. Indices and values have their usual finite bounds through the permutation and index inequalities.",
+      "scope_and_credit": "Gil and Weiner first state the Wilf-equivalence conjecture in arXiv:1812.01682v1, section 3 after Table 3, page 6. Egge gives the explicit nonnegative quantifier and three cardinalities in arXiv:2208.01484v1, Conjecture 10.3, page 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the empty list is the unique permutation and satisfies every avoidance condition. The bounds i + 1 < j and j < p.length keep all access in range, and all three four-rank patterns have valid lookups.",
+      "clause": "pattern-occurrence",
+      "conclusion": "The conjunction equates the cardinalities of the 3214, 4132 and 4213 single-pattern avoidance classes.",
+      "definitions": "Four values a < b < c < d realize ranks 1 to 4. The three rank lists give c,b,a,d and d,a,c,b and d,b,a,c as subsequences.",
+      "dependencies": "The frozen target uses Mathlib's list, natural number and finite set constructions. The equality is the proposition under review.",
+      "hypotheses": "Each counted list must permute 1 through n, satisfy the Fishburn restriction and avoid its designated classical pattern.",
+      "nonvacuity": "Each avoider set is finite because it is contained in the finite set of permutations of a fixed list. Counting with Set.ncard therefore gives the ordinary cardinality. The increasing permutation belongs to every class for every n.",
+      "quantifiers": "The natural number n ranges over every nonnegative integer, including zero. Indices and values have their usual finite bounds through the permutation and index inequalities.",
+      "scope_and_credit": "Gil and Weiner first state the Wilf-equivalence conjecture in arXiv:1812.01682v1, section 3 after Table 3, page 6. Egge gives the explicit nonnegative quantifier and three cardinalities in arXiv:2208.01484v1, Conjecture 10.3, page 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the empty list is the unique permutation and satisfies every avoidance condition. The bounds i + 1 < j and j < p.length keep all access in range, and all three four-rank patterns have valid lookups.",
+      "clause": "cardinalities",
+      "conclusion": "The conjunction equates the cardinalities of the 3214, 4132 and 4213 single-pattern avoidance classes.",
+      "definitions": "List.Perm of List.range' 1 n represents the one-line permutations of 1 through n. IsFishburn uses zero-based adjacent positions i and i+1, a later position j, and the same consecutive-value and ascent constraints as the source. Occurs replaces ranks by four strictly increasing values and uses an order-preserving sublist.",
+      "dependencies": "The frozen target uses Mathlib's list, natural number and finite set constructions. The equality is the proposition under review.",
+      "hypotheses": "Each counted list must permute 1 through n, satisfy the Fishburn restriction and avoid its designated classical pattern.",
+      "nonvacuity": "Each avoider set is finite because it is contained in the finite set of permutations of a fixed list. Counting with Set.ncard therefore gives the ordinary cardinality. The increasing permutation belongs to every class for every n.",
+      "quantifiers": "The natural number n ranges over every nonnegative integer, including zero. Indices and values have their usual finite bounds through the permutation and index inequalities.",
+      "scope_and_credit": "Gil and Weiner first state the Wilf-equivalence conjecture in arXiv:1812.01682v1, section 3 after Table 3, page 6. Egge gives the explicit nonnegative quantifier and three cardinalities in arXiv:2208.01484v1, Conjecture 10.3, page 36.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "268df384d29945b6152e62d0882943617199b04c914e3ab47a14528d3514fc11",
+  "repository": "lean4human/L4H-20261208-002230-C955-GilWeinerFishburnWilfEquivalence3214-4132-4213",
+  "reviewer_operation": "site-review-PocVYGgt705TYP3ziSkTxOwRoIPKJqalsLAEzxWNgMM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original unnumbered conjecture, Egge's Conjecture 10.3, and their introductory definitions account for the entire frozen proposition. Egge's preceding paragraph reports checking all lengths through 15. The Gil and Weiner indecomposable classes in section 4 are a different family.",
+  "source_digest": "7fa10fdc3ef5560a18928a311946a55b3c6392607aa74c671d6496999dc151b7",
+  "target_id": "proposition"
+}
