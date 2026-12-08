@@ -24,6 +24,30 @@
           "value": "这一等式将把三个长度为四的经典模式归入同一个 Fishburn Wilf 等价类，因此只需求出其中一个避免类的计数，就能得到三个类的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 0 the empty list is the unique permutation and satisfies every avoidance condition. The bounds i + 1 < j and j < p.length keep all access in range, and all three four-rank patterns have valid lookups.",
+        "correspondence": {
+          "conclusion": "The conjunction equates the cardinalities of the 3214, 4132 and 4213 single-pattern avoidance classes.",
+          "correspondence": "The declarations avoiders, IsFishburn, Occurs and wishpool_target_prop jointly implement the source definitions and both links of the cardinality chain.",
+          "definitions": "List.Perm of List.range' 1 n represents the one-line permutations of 1 through n. IsFishburn uses zero-based adjacent positions i and i+1, a later position j, and the same consecutive-value and ascent constraints as the source. Occurs replaces ranks by four strictly increasing values and uses an order-preserving sublist.",
+          "hypotheses": "Each counted list must permute 1 through n, satisfy the Fishburn restriction and avoid its designated classical pattern.",
+          "reviewer": "site-review-PocVYGgt705TYP3ziSkTxOwRoIPKJqalsLAEzxWNgMM",
+          "scope": "All lengths and all Fishburn permutations, with one classical pattern avoided per class.",
+          "source_statement": "Gil and Weiner first state the Wilf-equivalence conjecture in arXiv:1812.01682v1, section 3 after Table 3, page 6. Egge gives the explicit nonnegative quantifier and three cardinalities in arXiv:2208.01484v1, Conjecture 10.3, page 36."
+        },
+        "dependencies": "The frozen target uses Mathlib's list, natural number and finite set constructions. The equality is the proposition under review.",
+        "domains": "The natural number n ranges over every nonnegative integer, including zero. Indices and values have their usual finite bounds through the permutation and index inequalities.",
+        "evidence": {
+          "audit_sha256": "0d9515acb3a523f3e535360f3c8a28863425f935005a8237153a5585389a4855",
+          "owner_pull_request": 1,
+          "proposal_sha256": "268df384d29945b6152e62d0882943617199b04c914e3ab47a14528d3514fc11"
+        },
+        "nonvacuity": "Each avoider set is finite because it is contained in the finite set of permutations of a fixed list. Counting with Set.ncard therefore gives the ordinary cardinality. The increasing permutation belongs to every class for every n.",
+        "preparer": "site-publication-87ab96b0676bebe2bade3cfc3abc3c6dd1d3c73d",
+        "reviewer": "site-review-PocVYGgt705TYP3ziSkTxOwRoIPKJqalsLAEzxWNgMM",
+        "source_sha256": "7fa10fdc3ef5560a18928a311946a55b3c6392607aa74c671d6496999dc151b7",
+        "target_digest": "73d490af98f3c7ed11aceb9e8a96e0a33480bea5a698927a2ee115579afcbf91"
+      },
       "source": {
         "authors": [
           "Juan B. Gil",
@@ -35,7 +59,7 @@
         "revision": "87ab96b0676bebe2bade3cfc3abc3c6dd1d3c73d",
         "sha256": "7fa10fdc3ef5560a18928a311946a55b3c6392607aa74c671d6496999dc151b7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73d490af98f3c7ed11aceb9e8a96e0a33480bea5a698927a2ee115579afcbf91"
     }
   }
